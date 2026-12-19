@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- живе доки: проба QRL-27 (сезонна іконка) — чи бере Safari iOS apple-touch-icon, підмінений скриптом; синтетична, без даних -->
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проба</title>
+<link id="ati" rel="apple-touch-icon" sizes="180x180" href="icon_swap_1.png">
+<style>body{font:17px/1.45 -apple-system,system-ui,sans-serif;margin:0;padding:20px;background:#0d1117;color:#e6edf3}
+a{color:#7ad7c6}h1{font-size:22px;margin:0 0 12px}.box{background:#161b22;border-radius:14px;padding:14px 16px;margin:12px 0}
+.big{font-size:40px;font-weight:700}img{width:56px;height:56px;border-radius:12px;vertical-align:middle;margin-right:10px}small{color:#8b949e}</style></head>
+<body><div id="app"></div>
+<script>
+var s = new URLSearchParams(location.search).get('s');
+var L = document.getElementById('ati'), app = document.getElementById('app');
+var ios = (navigator.userAgent.match(/OS (\d+[_\d]*)/) || [, '?'])[1].replace(/_/g, '.');
+function now() { return L.getAttribute('href').indexOf('_2') > 0 ? '2' : '1'; }
+function show(t) { app.innerHTML = t + '<div class="box">Зараз у сторінці іконка: <img id="cur" src="' + L.getAttribute('href') + '"><span class="big">' + now() + '</span></div><p><small>iOS ' + ios + ' · ' + (s || 'старт') + '</small></p>'; }
+function swap() { L.setAttribute('href', 'icon_swap_2.png'); }
+if (!s) {
+  document.title = 'Проба іконки';
+  show('<h1>Проба іконки (QR Lens, сезонна)</h1><p>Три проби. У кожній: «Поділитися» → «На початковий екран» → «Додати». Потім подивись на ярлик на екрані: <b>1</b> (синій) чи <b>2</b> (червоний).</p>' +
+    '<div class="box"><a href="?s=ctrl">А · Контроль</a> — «2» стоїть одразу. Має бути 2; якщо ні — проба зламана.</div>' +
+    '<div class="box"><a href="?s=js">Б · Підміна скриптом</a> — сторінка відкривається з «1», за пів секунди скрипт міняє на «2». Додавай, коли на екрані вже 2.</div>' +
+    '<div class="box"><a href="?s=late">В · Пізня підміна</a> — «1» міняється на «2» лише через 20 с. Відкрий «Поділитися» <b>до нуля</b> і додай <b>після</b> нуля.</div>' +
+    '<p>Напиши мені: А = ?, Б = ?, В = ? і версію iOS (знизу сторінки). Ярлики потім видали.</p>');
+} else if (s === 'ctrl') { document.title = 'А контроль'; swap(); show('<h1>А · Контроль</h1><p>Додай на початковий екран.</p>'); }
+else if (s === 'js') { document.title = 'Б скрипт'; show('<h1>Б · Підміна скриптом</h1><p>Чекай, поки внизу стане 2, тоді додай.</p>'); setTimeout(function () { swap(); show('<h1>Б · Підміна скриптом</h1><p>Готово — тепер додай на початковий екран.</p>'); }, 500); }
+else if (s === 'late') { document.title = 'В пізня'; var n = 20; (function tick() { show('<h1>В · Пізня підміна</h1><p class="big">' + n + '</p><p>Відкрий «Поділитися» зараз, а «Додати» натисни після нуля.</p>'); if (n-- > 0) setTimeout(tick, 1000); else { swap(); show('<h1>В · Пізня підміна</h1><p>Нуль — «2» підставлено. Тепер «Додати».</p>'); } })(); }
+</script></body></html>
