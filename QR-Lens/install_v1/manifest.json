@@ -1,0 +1,12 @@
+{
+  "name": "Проба 4",
+  "short_name": "Проба 4",
+  "id": "qr-probe-install-v1",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "lang": "uk",
+  "icons": [{"src": "../zima_svyato.png?v=1", "sizes": "180x180", "type": "image/png", "purpose": "any"}]
+}
